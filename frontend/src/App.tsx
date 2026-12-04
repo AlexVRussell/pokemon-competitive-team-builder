@@ -1,6 +1,7 @@
 import { useState } from "react"
 import type { Pokemon } from "./types/pokemon"
 import { useTeam } from "./teamSelector"
+import * as React from "react";
 
 function App() {
   const [searchQuery, setSearchQuery] = useState("")
@@ -8,7 +9,7 @@ function App() {
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState("")
   const [selectedPokemonName, setSelectedPokemonName] = useState<string | null>(null)
-  const { team, addToTeam, removeFromTeam } = useTeam()
+  const { team, addToTeam, removeFromTeam, updatePokemonCustomization } = useTeam()
 
   function handleSearch(e: React.FormEvent) {
     e.preventDefault()
@@ -23,7 +24,13 @@ function App() {
         return response.json()
       })
       .then(data => {
-        setSearchResults([{ name: data.name, url: data.url, types: data.types || [], abilities: data.abilities || [] }])
+        setSearchResults([{
+          name: data.name, url: data.url, types: data.types || [], abilities: data.abilities || [],
+          selectedAbility: "",
+          heldItem: null,
+          nature: "",
+          moves: []
+        }])
         setSearchQuery("")
       })
       .catch(() => {
@@ -78,6 +85,16 @@ function App() {
         <div>
           <h2>Customize</h2>
           <h3>{selectedPokemon.name}</h3>
+          <div>
+            <label> Abilities </label>
+            {selectedPokemon.abilities.map((ab) => (
+              <div key={ab.ability.name}>
+                <button className="text-button" onClick={() => updatePokemonCustomization(selectedPokemon.name, { selectedAbility: ab.ability.name })}>
+                  {ab.ability.name} {selectedPokemon.selectedAbility === ab.ability.name && "(Selected)"}
+                </button>
+              </div>
+            ))}
+          </div>
           <button onClick={() => setSelectedPokemonName(null)}>Close</button>
         </div>
       )}
