@@ -3,29 +3,22 @@ import type { Pokemon } from "./types/pokemon"
 
 const STORAGE_KEY = "pokemon-team"
 
-export function useTeam() {
-  const [team, setTeam] = useState<Pokemon[]>([])
-  const [isLoaded, setIsLoaded] = useState(false)
-
-  useEffect(() => {
+function loadTeam(): Pokemon[] {
+  try {
     const saved = localStorage.getItem(STORAGE_KEY)
-    if (saved) {
-      try {
-        const parsedTeam = JSON.parse(saved)
-        setTeam(parsedTeam)
-      } catch (error) {
-        console.error("Failed to parse saved team:", error)
-      }
-    }
-    setIsLoaded(true)
-  }, [])
+    return saved ? JSON.parse(saved) : []
+  } catch (e) {
+    console.error("Failed to load team", e)
+    return []
+  }
+}
 
-  // Save to localStorage whenever team changes
+export function useTeam() {
+  const [team, setTeam] = useState<Pokemon[]>(loadTeam)
+
   useEffect(() => {
-    if (isLoaded) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(team))
-    }
-  }, [team, isLoaded])
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(team))
+  }, [team])
 
   function addToTeam(poke: Pokemon) {
     const newPokemon: Pokemon = {
@@ -41,13 +34,13 @@ export function useTeam() {
   function removeFromTeam(poke: Pokemon) {
     setTeam(prev => prev.filter(member => member.name !== poke.name))
   }
-  
+
   /**
    * We can use this to update any custom changes to a Pokemon in the team.
    * We use Partial<Pokemon> to allow only specifying the properties to update.
-   * 
-   * @param pokemonName 
-   * @param updates 
+   *
+   * @param pokemonName
+   * @param updates
    */
   function updatePokemonCustomization(pokemonName: string, updates: Partial<Pokemon>) {
     setTeam(prev =>
