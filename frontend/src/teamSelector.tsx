@@ -21,6 +21,12 @@ export function useTeam() {
   }, [team])
 
   function addToTeam(poke: Pokemon) {
+    if (team.length >= 6 ) {
+      throw new Error('Team is already at max capacity.')
+    }
+    if (team.some(member => member.name === poke.name)) {
+      throw new Error('Pokemon already exists in this team.')
+    }
     const newPokemon: Pokemon = {
       ...poke,
       selectedAbility: poke.abilities?.[0]?.ability?.name || "",
