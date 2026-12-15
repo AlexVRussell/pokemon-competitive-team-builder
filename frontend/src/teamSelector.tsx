@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react"
 import type {PokemonSpecies, TeamMember} from "./types/pokemon"
+import { canAddToTeam } from "./rules/teamRules";
 
 const STORAGE_KEY = "pokemon-team-v2"
 
@@ -21,12 +22,12 @@ export function useTeam() {
   }, [team])
 
   function addToTeam(species: PokemonSpecies) {
-    if (team.length >= 6 ) {
-      throw new Error('Team is already at max capacity.')
+    const result = canAddToTeam(team, species)
+
+    if (!result.ok) {
+      return result
     }
-    if (team.some(member => member.species.name === species.name)) {
-      throw new Error('Pokemon already exists in this team.')
-    }
+
     const newPokemon: TeamMember = {
       species,
       selectedAbility: species.abilities?.[0]?.ability?.name || "",
@@ -35,6 +36,7 @@ export function useTeam() {
       moves: [],
     }
     setTeam(prev => [...prev, newPokemon])
+    return result
   }
 
   function removeFromTeam(poke: TeamMember) {

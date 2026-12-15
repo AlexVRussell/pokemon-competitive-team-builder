@@ -10,6 +10,7 @@ function App() {
   const [error, setError] = useState("")
   const [selectedPokemonName, setSelectedPokemonName] = useState<string | null>(null)
   const { team, addToTeam, removeFromTeam, updatePokemonCustomization } = useTeam()
+  const [addError, setAddError] = useState("")
 
   function handleSearch(e: React.FormEvent) {
     e.preventDefault()
@@ -65,9 +66,14 @@ function App() {
       {searchResults.map((poke) => (
         <div key={poke.name}>
           <p>{poke.name}</p>
-          <button onClick={() => addToTeam(poke)}>Add to Team</button>
+          <button onClick={() => {
+            const result = addToTeam(poke)
+            setAddError(result.ok ? "" : result.reason)
+          }}>Add to Team</button>
         </div>
       ))}
+
+      {addError && <p style={{ color: "red" }}>{addError}</p>}
 
       <h2>Your Team</h2>
       {team.map((poke) => (
