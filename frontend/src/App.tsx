@@ -1,7 +1,8 @@
 import { useState } from "react"
-import type {PokemonSpecies, StatName, ApiPokemon} from "./types/pokemon"
+import type { PokemonSpecies } from "./types/pokemon"
 import { useTeam } from "./teamSelector"
 import * as React from "react";
+import {fetchPokemon} from "./api/pokemon.ts";
 
 function App() {
   const [pokemonSearchQuery, setPokemonSearchQuery] = useState("")
@@ -22,29 +23,16 @@ function App() {
 
     setIsLoading(true)
     setError("")
-
-    fetch(`https://pokeapi.co/api/v2/pokemon/${pokemonName}`)
-      .then(response => {
-        if (!response.ok) throw new Error("Pokemon not found")
-        return response.json()
-      })
-      .then((data: ApiPokemon) => {
-        setSearchResults([{
-          id: data.id,
-          name: data.name,
-          types: data.types,
-          abilities: data.abilities,
-          baseStats: Object.fromEntries(data.stats.map((s) => [s.stat.name, s.base_stat])
-          ) as Record<StatName, number>,
-          learnableMoves: data.moves.map((m) => m.move.name)
-        }])
-        setPokemonSearchQuery("")
-      })
-      .catch(() => {
+    fetchPokemon(pokemonName)
+        .then(species => {
+          setSearchResults([species])
+          setPokemonSearchQuery("")
+        })
+        .catch(() => {
         setError("Could not find that Pokemon. Try again!")
         setSearchResults([])
-      })
-      .finally(() => setIsLoading(false))
+        })
+        .finally(() => setIsLoading(false))
   }
 
   const selectedPokemon = team.find(p => p.species.name === selectedPokemonName)
