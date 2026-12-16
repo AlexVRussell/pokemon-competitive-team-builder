@@ -2,7 +2,8 @@ import { useState } from "react"
 import type { PokemonSpecies } from "./types/pokemon"
 import { useTeam } from "./teamSelector"
 import * as React from "react";
-import {fetchPokemon} from "./api/pokemon.ts";
+import MovesetBar from "./components/MovesetBar";
+import { fetchPokemon } from "./api/pokemon";
 
 function App() {
   const [pokemonSearchQuery, setPokemonSearchQuery] = useState("")
@@ -23,6 +24,7 @@ function App() {
 
     setIsLoading(true)
     setError("")
+
     fetchPokemon(pokemonName)
         .then(species => {
           setSearchResults([species])
@@ -35,7 +37,7 @@ function App() {
         .finally(() => setIsLoading(false))
   }
 
-  const selectedPokemon = team.find(p => p.species.name === selectedPokemonName)
+  const selectedPokemon = team.find(member => member.species.name === selectedPokemonName)
 
   return (
     <div>
@@ -83,6 +85,7 @@ function App() {
 
       {selectedPokemon && (
         <div>
+          <MovesetBar />
           <h2>Customize</h2>
           <h3>{selectedPokemon.species.name}</h3>
           <div>
