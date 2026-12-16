@@ -1,6 +1,7 @@
-import type {PokemonSpecies, TeamMember} from "../types/pokemon";
+import type { PokemonSpecies, TeamMember } from "../types/pokemon";
+import type { RuleCheck} from "./rules";
 
-export function canAddToTeam(team: TeamMember[], species: PokemonSpecies): AddCheck {
+export function canAddToTeam(team: TeamMember[], species: PokemonSpecies): RuleCheck {
     // Magic number, but given pokemon has always had a maximum of 6 pokemon in a party i am not worried.
     if (team.length >= 6 && team.some(member => member.species.name === species.name)) {
         return { ok: false, reason: `Your team is full (6/6) and ${species.name} is already in the team` }
@@ -14,5 +15,3 @@ export function canAddToTeam(team: TeamMember[], species: PokemonSpecies): AddCh
 
     return { ok: true }
 }
-
-export type AddCheck = | { ok: true } | { ok: false; reason: string }

@@ -33,7 +33,7 @@ export function useTeam() {
       selectedAbility: species.abilities?.[0]?.ability?.name || "",
       heldItem: null,
       nature: "hardy",
-      moves: [],
+      moves: [null, null, null, null],
     }
     setTeam(prev => [...prev, newPokemon])
     return result

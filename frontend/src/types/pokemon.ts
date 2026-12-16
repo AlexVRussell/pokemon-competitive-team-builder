@@ -14,7 +14,7 @@ export interface TeamMember {
     selectedAbility: string;
     heldItem: string | null;
     nature: string;
-    moves: string[];
+    moves: (string | null)[];
 }
 
 export interface ApiPokemon {

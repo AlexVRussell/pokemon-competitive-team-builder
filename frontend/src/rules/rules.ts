@@ -1,0 +1,1 @@
+export type RuleCheck = | { ok: true } | { ok: false; reason: string }
