@@ -4,7 +4,7 @@ import { useTeam } from "./teamSelector"
 import * as React from "react";
 
 function App() {
-  const [searchQuery, setSearchQuery] = useState("")
+  const [pokemonSearchQuery, setPokemonSearchQuery] = useState("")
   const [searchResults, setSearchResults] = useState<PokemonSpecies[]>([])
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState("")
@@ -14,12 +14,16 @@ function App() {
 
   function handleSearch(e: React.FormEvent) {
     e.preventDefault()
-    if (!searchQuery.trim()) return
+    const pokemonName = pokemonSearchQuery.trim().toLowerCase()
+    // if search is "". dont bother calling the api
+    if (!pokemonName) {
+      return
+    }
 
     setIsLoading(true)
     setError("")
 
-    fetch(`https://pokeapi.co/api/v2/pokemon/${searchQuery.toLowerCase()}`)
+    fetch(`https://pokeapi.co/api/v2/pokemon/${pokemonName}`)
       .then(response => {
         if (!response.ok) throw new Error("Pokemon not found")
         return response.json()
@@ -34,7 +38,7 @@ function App() {
           ) as Record<StatName, number>,
           learnableMoves: data.moves.map((m) => m.move.name)
         }])
-        setSearchQuery("")
+        setPokemonSearchQuery("")
       })
       .catch(() => {
         setError("Could not find that Pokemon. Try again!")
@@ -52,8 +56,8 @@ function App() {
       <form onSubmit={handleSearch}>
         <input
           type="text"
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
+          value={pokemonSearchQuery}
+          onChange={(e) => setPokemonSearchQuery(e.target.value)}
           placeholder="Search for a Pokemon..."
         />
         <button type="submit" disabled={isLoading}>
