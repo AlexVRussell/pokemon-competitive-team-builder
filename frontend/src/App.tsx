@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTeam } from "./teamSelector";
-import MovesetBar from "./components/MovesetBar";
+import CustomizePanel from "./components/CustomizePanel";
 import { fetchPokemon } from "./api/pokemon";
 import { useSearch } from "./hooks/useSearch";
 
@@ -79,31 +79,13 @@ function App() {
       ))}
 
       {selectedPokemon && (
-        <div>
-          <MovesetBar />
-          <h2>Customize</h2>
-          <h3>{selectedPokemon.species.name}</h3>
-          <div>
-            <label> Abilities </label>
-            {selectedPokemon.species.abilities.map((ab) => (
-              <div key={ab.ability.name}>
-                <button
-                  className="text-button"
-                  onClick={() =>
-                    updatePokemonCustomization(selectedPokemon.species.name, {
-                      selectedAbility: ab.ability.name,
-                    })
-                  }
-                >
-                  {ab.ability.name}{" "}
-                  {selectedPokemon.selectedAbility === ab.ability.name &&
-                    "(Selected)"}
-                </button>
-              </div>
-            ))}
-          </div>
-          <button onClick={() => setSelectedPokemonName(null)}>Close</button>
-        </div>
+        <CustomizePanel
+          member={selectedPokemon}
+          onUpdate={(updates) =>
+            updatePokemonCustomization(selectedPokemon.species.name, updates)
+          }
+          onClose={() => setSelectedPokemonName(null)}
+        />
       )}
     </div>
   );
