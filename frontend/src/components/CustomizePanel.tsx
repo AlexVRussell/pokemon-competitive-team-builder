@@ -1,6 +1,7 @@
 import Draggable from "react-draggable";
 import { useRef } from "react";
 import type { TeamMember } from "../types/pokemon";
+import MovePicker from "./MovePicker";
 
 interface CustomizePanelProps {
   member: TeamMember;
@@ -11,7 +12,7 @@ interface CustomizePanelProps {
 function CustomizePanel({ member, onUpdate, onClose }: CustomizePanelProps) {
   const nodeRef = useRef<HTMLDivElement>(null);
   return (
-    <Draggable nodeRef={nodeRef}>
+    <Draggable nodeRef={nodeRef} cancel="input">
       <div
         ref={nodeRef}
         style={{
@@ -37,6 +38,11 @@ function CustomizePanel({ member, onUpdate, onClose }: CustomizePanelProps) {
             </button>
           </div>
         ))}
+        <MovePicker
+          key={member.species.name}
+          member={member}
+          onUpdate={onUpdate}
+        />
         <button onClick={onClose}>Close</button>
       </div>
     </Draggable>
