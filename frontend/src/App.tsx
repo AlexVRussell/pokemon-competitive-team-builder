@@ -25,7 +25,7 @@ function App() {
   );
   return (
     <div>
-      <h1>MetaDex - Your personal Competitive Pokemon ChatBot Coach</h1>
+      <h1>MetaDex</h1>
 
       <form onSubmit={handleSearch}>
         <input
