@@ -7,7 +7,7 @@ interface MovePickerProps {
   onUpdate: (updates: Partial<TeamMember>) => void;
 }
 
-function MovePicker({ member, onUpdate }: MovePickerProps) {
+function Moveset({ member, onUpdate }: MovePickerProps) {
   const [activeSlot, setActiveSlot] = useState(0);
   const [query, setQuery] = useState("");
   const [error, setError] = useState("");
@@ -60,4 +60,4 @@ function MovePicker({ member, onUpdate }: MovePickerProps) {
   );
 }
 
-export default MovePicker;
+export default Moveset;
