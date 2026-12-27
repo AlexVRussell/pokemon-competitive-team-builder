@@ -32,8 +32,7 @@ export interface ApiItemList {
   results: Array<{ name: string; url: string }>;
 }
 
-export interface ApiItem {
-  id: number;
-  name: string;
-  attributes: Array<{ name: string; url: string }>;
+export interface ApiNature {
+  count: number;
+  results: Array<{ name: string; url: string }>;
 }

@@ -1,6 +1,6 @@
-import type { ApiItemList } from "../types/pokemon.ts";
+import type { ApiItemList } from "../types/pokemon";
 
-export function fetchItems(): Promise<string[]> {
+export async function fetchItems(): Promise<string[]> {
   return fetch(`https://pokeapi.co/api/v2/item?limit=2223`)
     .then((response) => {
       if (!response.ok) throw new Error("Item not found");
