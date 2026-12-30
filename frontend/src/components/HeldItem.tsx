@@ -10,7 +10,6 @@ interface ItemProps {
 function HeldItem({ member, onUpdate }: ItemProps) {
   const [allItems, setAllItems] = useState<string[] | null>(null);
   const [query, setQuery] = useState("");
-  const [isEditing, setIsEditing] = useState(false);
 
   function handleType(search: string) {
     setQuery(search);
@@ -30,22 +29,17 @@ function HeldItem({ member, onUpdate }: ItemProps) {
     // include a duplicate rule when time permits
     onUpdate({ heldItem: item });
     setQuery("");
-    setIsEditing(false);
   }
 
   return (
     <div>
       <h3>Held Item:</h3>
-      <button onClick={() => setIsEditing(true)}>
-        {member.heldItem ?? "Pick an item"}
-      </button>
-      {isEditing && (
-        <input
-          value={query}
-          onChange={(e) => handleType(e.target.value)}
-          placeholder="Search items..."
-        />
-      )}
+      <button>{member.heldItem ?? "Pick an item"}</button>
+      <input
+        value={query}
+        onChange={(e) => handleType(e.target.value)}
+        placeholder="Search items..."
+      />
       {itemMatches.map((item) => (
         <div key={item}>
           <button onClick={() => pickItem(item)}>{item}</button>

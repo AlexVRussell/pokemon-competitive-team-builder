@@ -34,13 +34,11 @@ function NatureSelector({ member, onUpdate }: NatureProps) {
     <div>
       <h3>Nature:</h3>
       <button>{member.nature ?? "Pick a nature"}</button>
-      {
-        <input
-          value={query}
-          onChange={(e) => handleType(e.target.value)}
-          placeholder="Search natures..."
-        />
-      }
+      <input
+        value={query}
+        onChange={(e) => handleType(e.target.value)}
+        placeholder="Search natures..."
+      />
       {natureMatches.map((nature) => (
         <div key={nature}>
           <button onClick={() => pickNature(nature)}>{nature}</button>
