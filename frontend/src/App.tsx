@@ -1,83 +1,39 @@
 import { useState } from "react";
+import type { TeamMember } from "./types/pokemon";
 import { useTeam } from "./teamSelector";
 import CustomizePanel from "./components/CustomizePanel";
-import { fetchPokemon } from "./api/pokemon";
-import { useSearch } from "./hooks/useSearch";
+import PokemonSearch from "./components/PokemonSearch";
+import TeamList from "./components/TeamList";
 
 function App() {
-  const {
-    query: pokemonSearchQuery,
-    setQuery: setPokemonSearchQuery,
-    isLoading,
-    error,
-    handleSearch,
-    results: searchResults,
-  } = useSearch(fetchPokemon);
+  const { team, addToTeam, removeFromTeam, updatePokemonCustomization } =
+    useTeam();
   const [selectedPokemonName, setSelectedPokemonName] = useState<string | null>(
     null,
   );
-  const { team, addToTeam, removeFromTeam, updatePokemonCustomization } =
-    useTeam();
-  const [addError, setAddError] = useState("");
 
   const selectedPokemon = team.find(
     (member) => member.species.name === selectedPokemonName,
   );
+
+  function handleRemove(member: TeamMember) {
+    removeFromTeam(member);
+    // otherwise the panel reopens by itself if this pokemon is added back
+    if (member.species.name === selectedPokemonName) {
+      setSelectedPokemonName(null);
+    }
+  }
+
   return (
     <div>
       <h1>MetaDex</h1>
-
-      <form onSubmit={handleSearch}>
-        <input
-          type="text"
-          value={pokemonSearchQuery}
-          onChange={(e) => setPokemonSearchQuery(e.target.value)}
-          placeholder="Search for a Pokemon..."
-        />
-        <button type="submit" disabled={isLoading}>
-          {isLoading ? "Searching..." : "Search"}
-        </button>
-      </form>
-
-      {error && <p style={{ color: "red" }}>{error}</p>}
-
-      {searchResults.map((poke) => (
-        <div key={poke.name}>
-          <p>{poke.name}</p>
-          <button
-            onClick={() => {
-              const result = addToTeam(poke);
-              setAddError(result.ok ? "" : result.reason);
-            }}
-          >
-            Add to Team
-          </button>
-        </div>
-      ))}
-
-      {addError && <p style={{ color: "red" }}>{addError}</p>}
-
-      <h2>Your Team</h2>
-      {team.map((poke) => (
-        <div key={poke.species.name}>
-          <div
-            onClick={() => setSelectedPokemonName(poke.species.name)}
-            style={{
-              cursor: "pointer",
-              border: "1px solid #ccc",
-              width: "25%",
-              padding: "10px",
-              backgroundColor:
-                selectedPokemonName === poke.species.name ? "#ccc" : "white",
-            }}
-          >
-            <p>{poke.species.name}</p>
-            <p>{poke.species.types.map((t) => t.type.name).join(", ")}</p>
-          </div>
-          <button onClick={() => removeFromTeam(poke)}>Remove</button>
-        </div>
-      ))}
-
+      <PokemonSearch onAdd={addToTeam} />
+      <TeamList
+        team={team}
+        selectedName={selectedPokemonName}
+        onSelect={setSelectedPokemonName}
+        onRemove={handleRemove}
+      />
       {selectedPokemon && (
         <CustomizePanel
           member={selectedPokemon}
