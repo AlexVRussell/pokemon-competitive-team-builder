@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { TeamMember } from "../types/pokemon";
-import { fetchItems } from "../api/items.ts";
+import { fetchItems } from "../api/items";
 
 interface ItemProps {
   member: TeamMember;

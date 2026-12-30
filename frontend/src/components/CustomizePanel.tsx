@@ -3,6 +3,7 @@ import { useRef } from "react";
 import type { TeamMember } from "../types/pokemon";
 import Moveset from "./Moveset";
 import HeldItem from "./HeldItem";
+import NatureSelector from "./NatureSelector.tsx";
 
 interface CustomizePanelProps {
   member: TeamMember;
@@ -45,6 +46,7 @@ function CustomizePanel({ member, onUpdate, onClose }: CustomizePanelProps) {
           onUpdate={onUpdate}
         />
         <HeldItem member={member} onUpdate={onUpdate} />
+        <NatureSelector member={member} onUpdate={onUpdate} />
         <button onClick={onClose}>Close</button>
       </div>
     </Draggable>
